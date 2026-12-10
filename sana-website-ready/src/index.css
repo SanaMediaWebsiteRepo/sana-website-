@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..900;1,9..40,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", sans-serif; /* default for media page */
+  --font-body: "Manrope", sans-serif;
+
+  --color-primary: #ff1493;
+  --primary: #ff1493;
+  --color-primary-light: #ff69b4;
+  --color-primary-dim: #cc0070;
+  --color-surface: #ffffff;
+  --color-surface-low: #f9f9f9;
+  --color-surface-mid: #f0f0f0;
+  --color-surface-high: #e5e5e5;
+  --color-surface-highest: #d4d4d4;
+  --color-on-surface-dim: #555555;
+  --color-outline: #e5e5e5;
+
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes aurora {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -15px) scale(1.06); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+  @keyframes ping-slow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.6; }
+  }
+  @keyframes roll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-aurora: aurora 9s ease-in-out infinite;
+  --animate-aurora2: aurora 13s ease-in-out infinite reverse;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float2: float 7s 1.5s ease-in-out infinite;
+  --animate-marquee: marquee 24s linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-ping-slow: ping-slow 2.2s ease-in-out infinite;
+  --animate-roll: roll 60s linear infinite;
+  --animate-fadeUp: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  /* Sana Mart tokens */
+  --color-primary-accent: #FF5C2F;
+  --primary-accent: #FF5C2F;
+  --color-secondary-accent: #FF3D00;
+  --color-surface-container: #F5F5F5;
+  --color-ink: #1A1A1A;
+
+  --breakpoint-tablet: 48rem; /* 768px — sits between sm (640) and the overridden md (1180), used to scale up mobile-layout elements for tablet without touching the sm: or md: values already in use */
+  --breakpoint-md: 73.75rem; /* 1180px instead of the default 768px */
+  --breakpoint-lg: 80rem; /* 1280px */
+
+  --font-size-hero: clamp(4rem, 14vw, 14rem);
+  --font-size-display: clamp(3rem, 10vw, 10rem);
+  --font-size-title: clamp(2rem, 5vw, 4rem);
+
+  --spacing-section: clamp(4rem, 10vw, 12rem);
+  --spacing-container: clamp(1rem, 5vw, 3rem);
+}
+
+.theme-mart * {
+  font-family: inherit;
+}
+
+@utility pink-text {
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+@utility btn {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  &:hover { transform: scale(1.04); }
+  &:active { transform: scale(0.97); }
+}
+@utility card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(255, 20, 147, 0.12);
+  }
+}
+@utility ghost {
+  border: 1px solid rgba(0, 0, 0, 0.07);
+}
+@utility glow-pink {
+  background: radial-gradient(circle, rgba(255, 20, 147, 0.15) 0%, transparent 70%);
+}
+@utility btn-limelight {
+  &:hover { filter: brightness(1.08); }
+}
+
+@layer utilities {
+  .text-hero    { font-size: var(--font-size-hero);    line-height: 0.85; font-weight: 400; letter-spacing: 0.02em; }
+  .text-display { font-size: var(--font-size-display); line-height: 0.9;  font-weight: 400; letter-spacing: 0.02em; }
+  .text-title   { font-size: var(--font-size-title);   font-weight: 700; }
+  .py-section   { padding-top: var(--spacing-section); padding-bottom: var(--spacing-section); }
+  .px-container { padding-left: var(--spacing-container); padding-right: var(--spacing-container); }
+  .glass-nav {
+    background: rgba(253, 253, 253, 0.88);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+  }
+  .animate-roll   { animation: roll 60s linear infinite; }
+  .animate-fadeUp { animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .premium-gradient-orange { background: linear-gradient(135deg, #FF5C2F 0%, #FF3D00 100%); }
+  .premium-shadow {
+    box-shadow:
+      0 1px 2px rgba(0,0,0,0.04),
+      0 4px 8px rgba(0,0,0,0.04),
+      0 12px 24px rgba(0,0,0,0.06),
+      0 24px 48px rgba(0,0,0,0.04);
+  }
+}
+
+.theme-mart {
+  --font-headline: "Bebas Neue", system-ui, sans-serif !important;
+  --font-sans: "DM Sans", system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
+}
+
+.theme-media {
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Material Symbols scaling fix */
+.material-symbols-outlined {
+  font-size: 24px;
+}
+
+/* Global Performance Tweaks */
+[data-framer-component-type], .motion-div, [style*="will-change"] {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 11px !important; /* Elegant zoom-out of all rem-based typography, margins, and layout elements on mobile */
+  }
+}
+
+img {
+  content-visibility: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+header, nav {
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+.fixed {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

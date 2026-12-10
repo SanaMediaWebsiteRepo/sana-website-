@@ -1,0 +1,6 @@
+{
+  "name": "Sana Media & Mart",
+  "description": "Premium brand development and eCommerce platform for Sana Media Marketing and Sana Mart.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
